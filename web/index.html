@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropLipi · Share files</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script></head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1-.6-10A7 7 0 0 1 19 9a4.6 4.6 0 0 1-1 9h-1M12 21V10m-4 4 4-4 4 4"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-6 14 0M8.5 16q3.5-3 7 0M12 20h.1"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm0 3h20"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 1 5-5a5 5 0 0 1 7 7l-3 3m-1-1-5 5a5 5 0 0 1-7-7l3-3"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3h.1"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M4 4q0-2 2-2h8l6 6v12q0 2-2 2H6q-2 0-2-2zM14 2v6h6M9 13h6M9 17h4"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><path d="M14 14h3v3h4m-7 0v4h3m4-7h.01M21 21h.01"/></symbol>
+</svg>
+<header><div class="wrap bar"><div class="brand"><img src="/icon.svg" alt="">DropLipi</div>
+<button class="quiet" id="helpBtn"><svg><use href="#help"/></svg>How it works</button></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Share files</h1><p>Send a file or folder with a link and QR code.</p></div>
+<div class="badge" id="connection"><i></i><span>Running on this PC</span></div></div>
+<div class="grid">
+<section class="panel composer">
+<nav aria-label="Transfer mode">
+<button data-mode="online" aria-pressed="true"><svg><use href="#cloud"/></svg>Online</button>
+<a href="/direct" target="_blank" rel="noopener" class="directTab"><span aria-hidden="true">⇄</span> Direct P2P</a>
+<button data-mode="wifi" aria-pressed="false"><svg><use href="#wifi"/></svg>Same Wi-Fi</button>
+<button data-mode="link" aria-pressed="false"><svg><use href="#link"/></svg>Link to QR</button>
+</nav>
+<div id="desc"></div>
+<div id="drop" class="zone">
+<img class="art" src="/art.svg" alt="">
+<h2>Choose what to share</h2><p>One file, multiple files or a whole folder</p>
+<div class="controls">
+<button id="files" class="primary"><svg><use href="#plus"/></svg>Choose files</button>
+<button id="folderBtn"><svg><use href="#folder"/></svg>Choose folder</button>
+</div></div>
+<div id="picking" class="zone centered" hidden><span class="spinner"></span><h2>Choose files on your PC</h2><p>Check the file picker, then wait for the list to load.</p></div>
+<form id="linkForm" class="zone" hidden><svg class="large"><use href="#link"/></svg><h2>Turn a link into a QR code</h2>
+<label for="address">Paste an existing HTTPS link</label>
+<input type="url" id="address" placeholder="https://…" maxlength="1200" required autocomplete="off">
+<button class="primary">Generate QR code</button></form>
+<div id="selection" hidden>
+<div class="picked"><span class="square"><svg><use href="#file"/></svg></span><div><h3 id="title"></h3><p id="meta"></p></div><button id="remove" aria-label="Remove selection" class="quiet">×</button></div>
+<details id="preview"><summary>Review files</summary><ul></ul></details>
+<div id="before">
+<div id="ipBox" hidden><div><label for="ip">Network address</label> <select id="ip"></select></div><button class="quiet" id="refresh">Refresh</button></div>
+<p id="limits"></p>
+<label class="consent"><input type="checkbox" id="consent"><span id="notice"></span></label>
+<button class="primary wide" id="send" disabled>Create share link</button>
+</div>
+<div id="progress" role="status" hidden><h3 id="phase"></h3><progress id="meter" max="100"></progress><p id="speed"></p><button id="cancel">Cancel</button></div>
+</div>
+<div id="done" hidden><h2 id="success"></h2><p id="advice"></p><button id="clear">Start another share</button></div>
+<p id="error" role="alert" hidden></p>
+</section>
+<section class="panel output">
+<h2><svg><use href="#qr"/></svg>Link &amp; QR code</h2>
+<div id="empty">
+<div class="placeholder"><span class="corner"></span><svg><use href="#qr"/></svg><span class="corner"></span></div>
+<h3 id="emptyTitle">Waiting for files</h3>
+<p id="emptyText"></p></div>
+<div id="result" hidden>
+<canvas id="code" aria-label="QR code for the share link"></canvas>
+<a id="url" target="_blank" rel="noopener noreferrer"></a>
+<div class="controls"><button id="copyBtn" class="primary"><svg><use href="#copy"/></svg><span>Copy link</span></button><button id="save">Save QR</button></div>
+</div>
+</section>
+</div>
+<footer><span><svg><use href="#shield"/></svg><span id="foot"></span></span><button class="quiet" id="guide">Hindi guide</button></footer>
+</main>
+<dialog><div class="row"><h2>How it works</h2><button class="quiet" id="close" aria-label="Close">×</button></div>
+<h3>Direct P2P · Bina cloud ke</h3>
+<p>Do alag networks par file bhejne ke liye dono devices par Direct P2P kholo. Receiver pairing code daale. Dono screens ka number match karke transfer allow karo. Transfer tak dono PC chalu rakho.</p>
+<h3>Online · PC band kar sakte ho</h3>
+<p>Files ya folder chuno. List check karo aur permission box tick karo. Upload complete hone par link copy karo ya QR save karo. Receiver Gofile page par Download dabayega.</p>
+<p>Anyone with the link can download. Gofile storage is temporary and subject to traffic limits. A failed upload starts over. Save the link before closing.</p>
+<h3>Same Wi-Fi · PC chalu rakho</h3>
+<p>Dono devices ek trusted Wi-Fi par rakho. Choose files karke link banao. Phone se QR scan karo. Keep this app open and your PC awake. Local HTTP is unencrypted. Windows may ask for private network access.</p>
+<h3>Link to QR</h3>
+<p>Drive ya kisi aur service ka pehle se bana HTTPS link paste karo. QR isi PC par banega. Access wahi rahega jo original link par hai.</p>
+<p>Share only files you have permission to distribute. Check folders for private data. Hidden files, known key types, links and empty folders are excluded. Other sensitive files may be included.</p>
+<a href="https://gofile.io/terms" rel="noopener noreferrer" target="_blank">Gofile terms ↗</a> · <a href="https://gofile.io/premium" rel="noopener noreferrer" target="_blank">Free limits ↗</a>
+</dialog>
+</body></html>

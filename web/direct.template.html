@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{policy}}"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="{{icon}}"><title>Direct P2P · DropLipi</title><style>{{styles}}</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><img src="{{icon}}" alt="">DropLipi</div>
+<button id="helpBtn" class="quiet">How it works</button></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Direct P2P</h1><p>Send files over the internet, straight to another device.</p></div>
+<div class="badge"><i></i>No cloud storage</div></div>
+<div class="grid">
+<section class="panel composer">
+<nav aria-label="Direction"><button id="sendMode" aria-pressed="true">↗　Send files</button><button id="getMode" aria-pressed="false">↙　Receive</button></nav>
+<section id="startSend">
+<div id="desc">Choose files on this device. Both sides must stay online.</div>
+<div class="zone" id="choose"><div class="devices"><img src="{{icon}}" alt=""></div><h2>What are you sending?</h2>
+<p>A single file, several files or a folder</p>
+<div class="controls"><button id="files" class="primary">＋ Choose files</button><button id="folder">Choose folder</button></div>
+<input id="fileInput" type="file" multiple hidden><input id="dirInput" type="file" webkitdirectory multiple hidden></div>
+<div id="review" hidden>
+<div class="picked"><div><h3 id="chosenTitle"></h3><p id="chosenMeta"></p></div><button class="quiet" id="remove" aria-label="Clear files">×</button></div>
+<details><summary id="reviewLabel">Review files</summary><ul id="names"></ul></details>
+<p class="hint">Share only with someone you trust. Check your folder for private files.</p>
+<button class="primary wide" id="invite">Create pairing code</button>
+</div></section>
+<section id="startGet" hidden>
+<h2>Join a sender</h2><p>Paste a pairing code or the link they sent you.</p>
+<label for="codeInput">Pairing code or link</label>
+<input id="codeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" placeholder="Enter code">
+<button class="primary wide" id="join">Connect to sender</button>
+<button id="scan" class="wide">Read a saved QR image</button><input type="file" id="qrInput" accept="image/png,image/jpeg,image/webp" hidden>
+<p class="hint">Use desktop Chrome or Edge for large files and folders.</p>
+</section>
+<div id="active" hidden>
+<div class="step" id="step"></div><h2 id="activeTitle" aria-live="polite"></h2><p id="activeText"></p>
+<div id="match" hidden><span>Compare this number on both devices</span><strong id="digits"></strong></div>
+<div id="transfer" hidden><h3 id="name"></h3><p id="meta"></p>
+<progress id="progress" max="1" value="0"></progress><div class="row"><span id="amount"></span><span id="rate"></span></div></div>
+<div class="controls">
+<button id="allow" class="primary" hidden>Numbers match · Allow</button>
+<button id="save" class="primary" hidden>Save file</button>
+<button id="pause" hidden>Pause</button><button id="retry" class="primary" hidden>Reconnect</button>
+<button id="reset">Cancel</button></div></div>
+<p id="error" role="alert" hidden></p>
+</section>
+<section class="panel output">
+<div id="guidePanel"><div class="step">DIRECT TRANSFER</div><h2>Pair two devices</h2>
+<ol><li><b>Open DropLipi on both devices.</b><p>Use Direct P2P in the app or the portable HTML file.</p></li>
+<li><b>Share a pairing code.</b><p>The receiver enters it under Receive or imports your QR image.</p></li>
+<li><b>Check the number together.</b><p>The sender approves the connection. The receiver chooses where to save.</p></li></ol>
+<button id="portable" class="wide">Save portable HTML</button>
+</div>
+<div id="access" hidden><div class="step">RECEIVER INVITE</div>
+<canvas id="qr" aria-label="Pairing code QR"></canvas><code id="code"></code>
+<div class="controls"><button class="primary" id="copy">Copy code</button><button id="saveQR">Save QR</button></div>
+<button class="quiet" id="copyLink">Copy app link</button><p id="linkHint"></p></div>
+<div id="tips" hidden><div class="step">GOOD TO KNOW</div><h2>Keep both tabs open</h2>
+<p>Keep both devices awake. An interrupted transfer can reconnect while the same two tabs stay open.</p>
+<p>Check free disk space first. A file is saved when its progress completes. Closed tabs lose any unfinished file.</p>
+<p>Some networks block direct connections. Try a different network or use Online in DropLipi.</p></div>
+</section></div>
+<footer><span>Pairing uses PeerJS Cloud and Cloudflare STUN. These services see connection details. Peers may see each other’s IP address.</span><button class="quiet" id="guide">Hindi guide</button></footer>
+</main>
+<dialog><div class="row"><h2>Direct P2P guide</h2><button class="quiet" id="close" aria-label="Close">×</button></div>
+<h3>1. Dono devices par DropLipi kholo</h3>
+<p>Windows app mein Direct P2P kholo. Ya dono computers par DropLipi-Direct.html ko Chrome ya Edge mein kholo. App install karna zaroori nahi hai.</p>
+<h3>2. Pairing code bhejo</h3>
+<p>Sender file choose karke Create pairing code dabaye. Receiver Receive mein code paste kare ya saved QR image choose kare. App link tabhi chalega jab receiver ka DropLipi app chalu ho.</p>
+<h3>3. Number milao</h3>
+<p>Call par dono screens ke 6 digits match karo. Match hone par hi sender Allow dabaye. Receiver location select kare. Transfer hone tak dono tabs khule aur devices online rakho.</p>
+<h3>Connection ruk jaaye toh</h3>
+<p>Dono tabs khule rakho. Sender available hone par receiver Reconnect dabaye aur number phir match karo. Direct connection har network par nahi banta. Agar office Wi-Fi block kare, doosra network try karo.</p>
+<p>Files travel over an encrypted WebRTC data channel without cloud storage or TURN relay. For a folder, select a trusted empty destination. Multiple items save in a new subfolder. Empty directories and some hidden or sensitive file types are skipped. Check files yourself.</p></dialog>
+{{scripts}}</body></html>
